@@ -24,6 +24,9 @@ Version 0.2.0 renames the capture result interface and topics; see the
 [coordinated migration](docs/capture-detections-migration.md) before rebuilding consumers.
 Version 0.3.0 carries camera schema 2 exposure midpoint/duration through detections
 and overlays; rebuild the camera interfaces and recorder together.
+Version 0.4.0 adds [optional ZED SDK tracking](docs/interface-v1.md#zed-object-tracks)
+with the ZED camera provider. The ordinary TensorRT detection and overlay messages
+keep their existing schemas.
 
 The [model profile guide](docs/model-profiles.md) covers the existing
 [cone model](models/cones.json) and pinned [YOLOv8n COCO model](models/yolov8n-coco80.json).

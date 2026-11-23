@@ -112,3 +112,50 @@ No test-delay or synthetic-detection parameter exists in the production node.
 The initial spatial contract accepts a finite declared depth scale from
 1e-9 through 1 metre per raw unit. Additional formats, distortion models,
 unaligned depth and cross-host timing need explicit extensions and evidence.
+
+## ZED object tracks
+
+The camera can load the detector-owned ROS bridge from `librgbd_detector_zed_bridge.so`
+when selecting ZED tracking. Use detector and camera interfaces 0.4.0 or later,
+and build both implementations against the same ROS message headers. The ZED
+SDK 5.6.0 session belongs to the camera. The default `off` mode leaves Lucid
+TensorRT detections and overlays active according to their ordinary selection.
+
+With `lucid_tracking`, configure one or two model profiles and their ordered
+`CaptureDetections` topics and track topics on the camera. Deploy the camera and
+detectors as composed components with intra-process communication. Each detector
+publishes its usual exact-capture result. The bridge arms before frame publication
+and matches the complete capture reference, frame header, calibration, source
+dimensions and the configured model and profile digests. The capture owner waits
+at most the configured handoff deadline (30 ms by default) before the next grab.
+A successful empty detection is submitted as an empty box list. Missing or late
+input produces `external_boxes_timeout` without an SDK submission. The SDK takes
+clockwise native integer pixel corners. The bridge expands continuous Lucid
+corners to integer endpoints within the image and counts boxes that collapse on
+the right or bottom edge. The SDK tracking result must carry the original SDK
+grab timestamp. `handoff_wait_ns` measures the host wait after frame publication.
+
+With `zed_onnx`, configure one Lucid model profile, its exact ONNX artifact and
+one track topic on the camera. The bridge checks the ONNX digest and the SDK runs
+the custom YOLO-like model with the profile's score threshold. The SDK can return
+asynchronously. The owner retains at most eight admitted frame references for up
+to 250 ms and joins new results by exact SDK image timestamp. Native ONNX output
+uses `ObjectTracks`. Adapting native output to `CaptureDetections` requires
+qualification of SDK preprocessing, filtering, engine identity and per-frame
+observation semantics.
+Qualify the cone and COCO models separately before selecting both.
+
+`ObjectTracks` carries one model's SDK tracking result or a handoff/result
+failure. Use the embedded capture time and left optical header. The SDK image
+time is the SDK's corresponding `IMAGE` event. The SDK 3D centroid, bounding box
+corners and velocity use left optical axes, metres and metres per second, with
+independent validity flags. IDs are scoped by source, capture generation, tracker
+generation and model. `SEARCHING` and `TERMINATE` are predictions. An SDK track
+with a UUID from a submitted box on that capture is observed. Other tracks have
+unknown observation status, including SDK-native tracks. An empty `ok` batch
+means that SDK retrieval succeeded and returned zero tracks.
+
+Object tracking starts GEN_3 visual-inertial positional processing with area
+memory disabled when no SDK position module is active. `positional_processing`
+identifies private processing or reuse of the active SDK positional module.
+Public odometry remains controlled by its estimator selection.

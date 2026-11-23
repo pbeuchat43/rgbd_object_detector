@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>rgbd_object_detector_interfaces</name><version>0.3.0</version>
-  <description>Exact-capture object detections, spatial validity and processing state.</description>
+  <name>rgbd_object_detector_interfaces</name><version>0.4.0</version>
+  <description>Exact-capture object detections, spatial validity, tracks and processing state.</description>
   <maintainer email="pbeuchat@unimelb.edu.au">Paul N. Beuchat</maintainer>
   <license>MIT</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
