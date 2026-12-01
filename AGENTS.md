@@ -1,5 +1,7 @@
 # Repository guidance
 
+Follow the [Lucid Conduct naming conventions](../robot_runtime/docs/naming-conventions.md) when introducing or reviewing names.
+
 This repository owns model contracts, inference, 2D detection and depth-derived
 spatial estimates. Camera ownership and acquisition belong to `rgbd_camera`.
 Read `README.md` and `docs/interface-v1.md` before changing public behavior.
