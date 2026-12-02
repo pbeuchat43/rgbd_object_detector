@@ -1,5 +1,10 @@
 # Repository guidance
 
+Follow the [Lucid Conduct naming conventions](../robot_runtime/docs/naming-conventions.md) when introducing or reviewing names.
+
+Use the [code structure and control flow guide](../robot_runtime/docs/code-structure-and-control-flow.md) ([GitHub copy](https://github.com/pbeuchat43/robot_runtime/blob/dev/docs/code-structure-and-control-flow.md)) when organizing implementation code.
+Use the [interface ownership and behavioral contracts guide](../robot_runtime/docs/interface-ownership-and-behavioral-contracts.md) ([GitHub copy](https://github.com/pbeuchat43/robot_runtime/blob/dev/docs/interface-ownership-and-behavioral-contracts.md)) when defining or changing a public interface.
+
 This repository owns model contracts, inference, 2D detection and depth-derived
 spatial estimates. Camera ownership and acquisition belong to `rgbd_camera`.
 Read `README.md` and `docs/interface-v1.md` before changing public behavior.
@@ -25,11 +30,7 @@ are historical context, not claims about current implementation.
   not require additional approval ceremonies.
 - New source is MIT, copyright Paul N. Beuchat. Preserve third-party notices;
   a model descriptor does not license model weights or accelerator artifacts.
-- `main` is the verified baseline; `dev` is for development. Work on feature or
-  maintenance branches from `dev`. Squash into `dev` after the user's finish
-  confirmation. Promote `main` only with separate agreement on a coordinated
-  milestone, then synchronize `dev`. Follow the user's global preferences for
-  history retention and cleanup. Passing checks alone does not authorize promotion.
+- Follow the shared [repository setup and release guide](../robot_runtime/docs/repository-setup-and-releases.md) ([GitHub copy](https://github.com/pbeuchat43/robot_runtime/blob/dev/docs/repository-setup-and-releases.md)) for branching, integration and releases.
 - Coordinate public interface/configuration changes with affected consumers.
   Update package/interface versions and `robot_deployment/sources.json` pins
   where required; record compatibility, rebuild requirements and tested revisions.
